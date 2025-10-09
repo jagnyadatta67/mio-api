@@ -15,20 +15,27 @@ public class CorsConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
 
-        // ✅ Allow frontend origin
-        config.setAllowedOrigins(List.of("http://localhost:5173","https://jagnyadatta67.github.io"));
+        // ✅ Allow frontend origins
+        config.setAllowedOrigins(List.of(
+                "https://jagnyadatta67.github.io", // your GitHub Pages frontend
+                "http://localhost:5173",           // local dev
+                "https://mio-api-2.onrender.com"   // optional (Render self-access)
+        ));
 
-        // ✅ Allow all HTTP methods
+        // ✅ Allow essential HTTP methods
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
 
-        // ✅ Allow all headers
+        // ✅ Allow all headers (important for JSON + Authorization)
         config.setAllowedHeaders(List.of("*"));
 
-        // ✅ Allow cookies and Authorization headers
+        // ✅ Allow sending cookies / auth headers
         config.setAllowCredentials(true);
 
-        // ✅ Expose headers if needed
-        config.setExposedHeaders(List.of("Authorization"));
+        // ✅ Expose headers (if JWT/Authorization needed in responses)
+        config.setExposedHeaders(List.of("Authorization", "Content-Type"));
+
+        // ✅ Optional: Cache preflight response (speeds up calls)
+        config.setMaxAge(3600L); // 1 hour
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
