@@ -12,7 +12,7 @@ import java.util.List;
 
 @Configuration
 public class CorsConfig {
-    @Value("${ALLOWED_ORIGINS:*}")
+    @Value("${ALLOWED_ORIGINS:http://localhost:5173}")
     private String allowedOrigins;
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
