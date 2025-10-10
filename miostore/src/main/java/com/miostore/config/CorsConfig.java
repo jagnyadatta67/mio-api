@@ -1,26 +1,26 @@
 package com.miostore.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.Arrays;
 import java.util.List;
 
 @Configuration
 public class CorsConfig {
-
+    @Value("${ALLOWED_ORIGINS:*}")
+    private String allowedOrigins;
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
 
-        // ✅ Allow frontend origins
-        config.setAllowedOrigins(List.of(
-                "https://jagnyadatta67.github.io", // your GitHub Pages frontend
-                "http://localhost:5173",           // local dev
-                "https://mio-api-2.onrender.com"   // optional (Render self-access)
-        ));
+        // ✅ Split the env var into a List
+        List<String> origins = Arrays.asList(allowedOrigins.split(","));
+        config.setAllowedOrigins(origins);
 
         // ✅ Allow essential HTTP methods
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
