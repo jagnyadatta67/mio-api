@@ -2,7 +2,9 @@
 package com.miostore.order.mapper;
 
 
+
 import com.miostore.address.OrderAddressMapper;
+import com.miostore.cdn.converter.MIORawImageToCDNDelivrConverter;
 import com.miostore.order.entity.CartItem;
 import com.miostore.order.dto.OrderDTO;
 import com.miostore.order.dto.OrderItemDTO;
@@ -83,7 +85,7 @@ public class OrderMapper {
                                 .productName(i.getVariant().getName())
                                 .quantity(i.getQuantity())
                                 .unitLabel(i.getVariant().getUnitLabel())
-                                .imageUrl(i.getVariant().getThumbImageUrl())
+                                .imageUrl(MIORawImageToCDNDelivrConverter.convertToCdnUrl(i.getVariant().getThumbImageUrl()))
                                 .price(i.getPrice())
                                 .build())
                         .collect(Collectors.toList()))

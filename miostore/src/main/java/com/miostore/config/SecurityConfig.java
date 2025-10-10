@@ -40,6 +40,11 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/**", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
                         .requestMatchers("/api/payments/**").permitAll()
+                        // ✅ Allow Spring Boot Admin + Actuator endpoints
+                        .requestMatchers("/actuator/**").permitAll()
+                        .requestMatchers("/instances", "/instances/**").permitAll()
+                        .requestMatchers("/actuator", "/actuator/*").permitAll()
+
                         .anyRequest().authenticated()
                 )
                 .oauth2Login(oauth -> oauth

@@ -32,3 +32,8 @@ WHERE id IN (7, 8, 9);
 UPDATE product_variants
 SET thumb_image_url = 'https://raw.githubusercontent.com/jagnyadatta67/mio/refs/heads/main/images/jasmine.png'
 WHERE id IN (11, 12, 13);
+
+
+UPDATE products
+SET brand = 'MiO Naturals'
+WHERE id IN (1, 2, 3);

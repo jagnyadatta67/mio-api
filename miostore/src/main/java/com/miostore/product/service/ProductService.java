@@ -1,8 +1,11 @@
 package com.miostore.product.service;
 
 
+import com.miostore.product.dto.ProductDTO;
 import com.miostore.product.entity.Product;
+import com.miostore.product.mapper.ProductMapper;
 import com.miostore.product.repository.ProductRepository;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,9 +20,12 @@ public class ProductService {
         this.productRepo = productRepo;
     }
 
+    @Cacheable("products")
     @Transactional(readOnly = true)
-    public List<Product> getAllProducts() {
-        return productRepo.findAllWithGraph();
+    public List<ProductDTO> getAllProducts() {
+        List<Product> products= productRepo.findAllWithGraph();
+
+        return ProductMapper.toDTOList(products);
     }
 
     public Product getProduct(Long id) {

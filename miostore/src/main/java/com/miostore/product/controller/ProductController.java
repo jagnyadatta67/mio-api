@@ -10,8 +10,11 @@ import com.miostore.product.service.ProductService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
+import org.springframework.http.CacheControl;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Duration;
 import java.util.List;
 
 @RestController
@@ -28,10 +31,19 @@ public class ProductController {
 
     @GetMapping
     @Operation(summary = "List all products")
-    public List<ProductDTO> getAll() {
-        return ProductMapper.toDTOList(productService.getAllProducts());
+    public ResponseEntity<List<ProductDTO>> getAll() {
 
+        List<ProductDTO> products = productService.getAllProducts();
 
+        CacheControl cacheControl = CacheControl
+                .maxAge(Duration.ofMinutes(30)) // Cache for 30 minutes
+                .cachePublic()
+                .mustRevalidate();
+
+        return ResponseEntity
+                .ok()
+                .cacheControl(cacheControl)
+                .body(products);
     }
 
     @GetMapping("/{id}")

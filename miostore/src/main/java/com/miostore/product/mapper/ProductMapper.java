@@ -2,6 +2,8 @@ package com.miostore.product.mapper;
 
 
 
+
+import com.miostore.cdn.converter.MIORawImageToCDNDelivrConverter;
 import com.miostore.offer.entity.Offer;
 import com.miostore.product.dto.*;
 import com.miostore.product.entity.*;
@@ -36,7 +38,7 @@ public class ProductMapper {
                 .salePrice(variant.getSalePrice())
                 .quantity(variant.getQuantity())
                 .color(variant.getColor())
-                .variantThumbImageUrl(variant.getThumbImageUrl())
+                .variantThumbImageUrl(MIORawImageToCDNDelivrConverter.convertToCdnUrl(variant.getThumbImageUrl()))
                 .variantImageUrl(
                         Optional.ofNullable(variant.getImageUrl()).orElse(List.of())
                 )
@@ -78,7 +80,7 @@ public class ProductMapper {
                 .brand(product.getBrand())
                 .category(categoryNames)
                 .rating(product.getRating())
-                .variants(variantDTOs).imageUrl(product.getThumbnailImage())
+                .variants(variantDTOs).imageUrl(MIORawImageToCDNDelivrConverter.convertToCdnUrl(product.getThumbnailImage()))
                 .offers(offerDTOs)
                 .build();
     }

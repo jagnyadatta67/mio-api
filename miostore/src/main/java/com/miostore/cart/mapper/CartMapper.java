@@ -1,11 +1,14 @@
 package com.miostore.cart.mapper;
 
 
+
+
 import com.miostore.address.OrderAddressMapper;
 import com.miostore.address.dto.AddressRequest;
 import com.miostore.address.entity.Address;
 import com.miostore.cart.dto.CartDTO;
 import com.miostore.cart.dto.CartItemDTO;
+import com.miostore.cdn.converter.MIORawImageToCDNDelivrConverter;
 import com.miostore.order.entity.Cart;
 import com.miostore.order.entity.CartItem;
 import lombok.experimental.UtilityClass;
@@ -45,7 +48,7 @@ public class CartMapper {
                 .productId(item.getProduct().getId())
                 .sku(item.getProduct().getSku())
                 .productName(item.getProduct().getName())
-                .imageUrl(item.getProduct().getProduct().getThumbnailImage())
+                .imageUrl(MIORawImageToCDNDelivrConverter.convertToCdnUrl(item.getProduct().getProduct().getThumbnailImage()))
                 .price(item.getPrice())
                 .quantity(item.getQuantity())
                 .variant(item.getProduct().getColor())
