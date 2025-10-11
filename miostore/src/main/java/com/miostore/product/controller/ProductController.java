@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.*;
 import java.time.Duration;
 import java.util.List;
 
+import static java.lang.Thread.sleep;
+
 @RestController
 @RequestMapping("/api/products")
 
@@ -42,9 +44,9 @@ public class ProductController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Get a product by ID")
-    public ResponseEntity<ProductDTO> getById(@PathVariable Long id) {
+    public ResponseEntity<ProductDTO> getById(@PathVariable Long id) throws InterruptedException {
         ProductDTO product= productFacade.getProduct(id);
-
+         sleep(2222);
         return ResponseEntity
                 .ok()
 
