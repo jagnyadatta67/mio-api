@@ -32,4 +32,5 @@ public class CartItemDTO {
     @Schema(description = "Variant name (e.g., 1kg, 500g, etc.)", example = "1kg")
     private String variant;
     private  String unitLabel;
+    private  boolean combo;
 }

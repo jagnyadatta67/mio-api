@@ -3,9 +3,9 @@ package com.miostore.product.controller;
 
 
 
+import com.miostore.product.ProductFacade;
 import com.miostore.product.dto.ProductDTO;
 import com.miostore.product.entity.Product;
-import com.miostore.product.mapper.ProductMapper;
 import com.miostore.product.service.ProductService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -24,9 +24,11 @@ import java.util.List;
 public class ProductController {
 
     private final ProductService productService;
+    private final ProductFacade productFacade;
 
-    public ProductController(ProductService productService) {
+    public ProductController(ProductService productService, ProductFacade productFacade) {
         this.productService = productService;
+        this.productFacade = productFacade;
     }
 
     @GetMapping
@@ -42,14 +44,18 @@ public class ProductController {
 
         return ResponseEntity
                 .ok()
-                .cacheControl(cacheControl)
                 .body(products);
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Get a product by ID")
-    public Product getById(@PathVariable Long id) {
-        return productService.getProduct(id);
+    public ResponseEntity<ProductDTO> getById(@PathVariable Long id) {
+        ProductDTO product= productFacade.getProduct(id);
+
+        return ResponseEntity
+                .ok()
+
+                .body(product);
     }
 
     @PostMapping

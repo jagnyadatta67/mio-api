@@ -52,7 +52,7 @@ public class CartMapper {
                 .price(item.getPrice())
                 .quantity(item.getQuantity())
                 .variant(item.getProduct().getColor())
-                .unitLabel(item.getProduct().getUnitLabel())
+                .unitLabel(item.getProduct().getUnitLabel()).combo(item.getProduct().isCombo())
                 .build();
     }
 

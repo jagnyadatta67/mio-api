@@ -33,6 +33,7 @@ public class ProductVariant {
     private Integer quantity; // stock
     private Double price;
     private Double salePrice; // optional if discounted
+    private boolean combo;
     @ElementCollection
     @CollectionTable(
             name = "product_variant_images",

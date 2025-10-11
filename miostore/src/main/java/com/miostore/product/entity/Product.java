@@ -40,6 +40,7 @@ public class Product extends BaseEntity {
     private String ean;
     private String name;
     private String thumbnailImage;
+    private boolean combo;
     @Builder.Default
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<ProductVariant> variants = new HashSet<>();

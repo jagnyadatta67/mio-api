@@ -81,7 +81,7 @@ public class ProductMapper {
                 .category(categoryNames)
                 .rating(product.getRating())
                 .variants(variantDTOs).imageUrl(MIORawImageToCDNDelivrConverter.convertToCdnUrl(product.getThumbnailImage()))
-                .offers(offerDTOs)
+                .offers(offerDTOs).combo(product.isCombo())
                 .build();
     }
 

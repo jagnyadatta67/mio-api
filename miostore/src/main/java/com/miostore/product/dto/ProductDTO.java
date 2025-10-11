@@ -24,4 +24,5 @@ public class ProductDTO {
     private Double rating;
     private Set<VariantDTO> variants;
     private Set<OfferDTO> offers;
+    private boolean combo;
 }

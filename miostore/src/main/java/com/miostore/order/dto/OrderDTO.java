@@ -12,6 +12,7 @@ import java.util.List;
 @Builder
 public class OrderDTO {
     private String orderNumber;
+    private String createdDate;
     private double subtotal;
     private double totalAmount;
     private double deliveryFee;

@@ -20,7 +20,7 @@ public class ProductService {
         this.productRepo = productRepo;
     }
 
-    @Cacheable("products")
+
     @Transactional(readOnly = true)
     public List<ProductDTO> getAllProducts() {
         List<Product> products= productRepo.findAllWithGraph();
@@ -29,8 +29,10 @@ public class ProductService {
     }
 
     public Product getProduct(Long id) {
-        return productRepo.findById(id)
+        Product pr= productRepo.findById(id)
                 .orElseThrow(() -> new RuntimeException("Product not found: " + id));
+       return pr;
+
     }
 
     public Product createProduct(Product product) {

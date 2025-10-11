@@ -18,6 +18,8 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import static com.miostore.MIOConstants.DATE_TIME_FORMATTER;
+
 @UtilityClass
 public class OrderMapper {
 
@@ -71,6 +73,7 @@ public class OrderMapper {
      */
     public static OrderDTO toOrderDTO(Order order) {
         return OrderDTO.builder()
+                .createdDate(order.getCreatedAt().format(DATE_TIME_FORMATTER))
                 .orderNumber(order.getCode())
                 .orderStatus(order.getOrderStatus())
                 .subtotal(order.getSubTotal())

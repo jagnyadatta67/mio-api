@@ -27,7 +27,7 @@ WHERE id IN (4, 5, 6);
 
 -- Finger Millet
 UPDATE product_variants
-SET thumb_image_url = 'https://raw.githubusercontent.com/jagnyadatta67/mio/refs/heads/main/images/pack-finger.png'
+SET thumb_image_url = 'https://raw.githubusercontent.com/jagnyadatta67/mio/refs/heads/main/images/pack-little.png'
 WHERE id IN (7, 8, 9);
 UPDATE product_variants
 SET thumb_image_url = 'https://raw.githubusercontent.com/jagnyadatta67/mio/refs/heads/main/images/jasmine.png'

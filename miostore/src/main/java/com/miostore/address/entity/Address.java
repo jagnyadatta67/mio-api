@@ -26,10 +26,9 @@ public class Address {
 
     private boolean isDefault;
     private boolean isCloned;
-
     @Enumerated(EnumType.STRING)
-    @Column(length = 30)
-    private AddressType type; // USER_PROFILE, CART_CLONE, ORDER_CLONE
+    @Column(name = "type", length = 30, nullable = false)
+    private AddressType type;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "owner_id")
