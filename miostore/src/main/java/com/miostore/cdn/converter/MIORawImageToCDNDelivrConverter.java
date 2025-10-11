@@ -1,9 +1,11 @@
 package com.miostore.cdn.converter;
 
+import org.apache.commons.lang3.StringUtils;
+
 public class MIORawImageToCDNDelivrConverter {
     public static String convertToCdnUrl(String githubRawUrl) {
         if (githubRawUrl == null || !githubRawUrl.contains("githubusercontent.com")) {
-            throw new IllegalArgumentException("Invalid GitHub raw URL");
+            return StringUtils.EMPTY;
         }
 
         // Example Input:

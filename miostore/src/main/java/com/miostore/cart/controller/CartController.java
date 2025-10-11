@@ -7,7 +7,9 @@ import com.miostore.cart.dto.CartRequest;
 import com.miostore.cart.mapper.CartMapper;
 import com.miostore.cart.service.CartService;
 import com.miostore.order.entity.Cart;
+import com.miostore.product.dto.VariantDTO;
 import com.miostore.product.entity.ProductVariant;
+import com.miostore.product.mapper.ProductMapper;
 import com.miostore.suggestion.CartSuggestionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -57,9 +59,8 @@ public class CartController {
     }
 
     @GetMapping("/suggestions")
-    public List<ProductVariant> getSuggestions() {
-
-        return cartSuggestionService.getSuggestions();
+    public VariantDTO getSuggestions() {
+        return ProductMapper.toVariantDTO(cartSuggestionService.getSuggestions().get(0));
     }
 
     @PostMapping("/address")

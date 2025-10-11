@@ -7,7 +7,7 @@ INSERT INTO product_variants
 (id, name, sku, ean, unit_label, color, quantity, price, sale_price, thumb_image_url, product_id)
 VALUES
 -- Foxtail Millet
-(213, 'Foxtail Millet 0.5kg', 'MIL-FT-LT-FR-001-0.5KG', 'EAN-MIL-FT-LT-FR-001A', '0.5kg', 'Natural', 200, 70.00, 65.00,
+(213, 'Foxtail Millet 0.5kg', 'MIL-FT-LT-FR-001-0.5KG', 'EAN-MIL-FT-LT-FR-001A', '0.5kg', 'Natural', 200, 315, ,270
  'https://raw.githubusercontent.com/jagnyadatta67/mio/refs/heads/main/images/pack-foxtail.png', 213);
 
  INSERT INTO product_variant_images (variant_sku, image_url) VALUES

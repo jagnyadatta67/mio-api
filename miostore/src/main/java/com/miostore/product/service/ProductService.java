@@ -24,7 +24,6 @@ public class ProductService {
     @Transactional(readOnly = true)
     public List<ProductDTO> getAllProducts() {
         List<Product> products= productRepo.findAllWithGraph();
-
         return ProductMapper.toDTOList(products);
     }
 
@@ -32,7 +31,6 @@ public class ProductService {
         Product pr= productRepo.findById(id)
                 .orElseThrow(() -> new RuntimeException("Product not found: " + id));
        return pr;
-
     }
 
     public Product createProduct(Product product) {

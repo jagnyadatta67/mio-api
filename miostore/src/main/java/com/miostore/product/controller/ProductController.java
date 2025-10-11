@@ -34,14 +34,7 @@ public class ProductController {
     @GetMapping
     @Operation(summary = "List all products")
     public ResponseEntity<List<ProductDTO>> getAll() {
-
         List<ProductDTO> products = productService.getAllProducts();
-
-        CacheControl cacheControl = CacheControl
-                .maxAge(Duration.ofMinutes(30)) // Cache for 30 minutes
-                .cachePublic()
-                .mustRevalidate();
-
         return ResponseEntity
                 .ok()
                 .body(products);

@@ -40,8 +40,14 @@ public class ProductMapper {
                 .color(variant.getColor())
                 .variantThumbImageUrl(MIORawImageToCDNDelivrConverter.convertToCdnUrl(variant.getThumbImageUrl()))
                 .variantImageUrl(
-                        Optional.ofNullable(variant.getImageUrl()).orElse(List.of())
+                        Optional.ofNullable(variant.getImageUrl())
+                                .orElseGet(List::of) // safely handle null list
+                                .stream()
+                                .filter(Objects::nonNull) // ignore any null URLs inside the list
+                                .map(MIORawImageToCDNDelivrConverter::convertToCdnUrl)
+                                .toList()
                 )
+
                 .build();
     }
 
