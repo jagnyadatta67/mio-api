@@ -46,7 +46,6 @@ public class ProductController {
     @Operation(summary = "Get a product by ID")
     public ResponseEntity<ProductDTO> getById(@PathVariable Long id) throws InterruptedException {
         ProductDTO product= productFacade.getProduct(id);
-         sleep(2222);
         return ResponseEntity
                 .ok()
 

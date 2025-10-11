@@ -1,6 +1,7 @@
 package com.miostore.address;
 
 import com.miostore.address.entity.Address;
+import com.miostore.address.entity.AddressType;
 import com.miostore.order.entity.OrderAddress;
 import com.miostore.address.dto.AddressRequest;
 import lombok.experimental.UtilityClass;
@@ -58,7 +59,7 @@ public class OrderAddressMapper {
                 .city(dto.getCity())
                 .state(dto.getState())
                 .postalCode(dto.getPostalCode())
-                .country(dto.getCountry())
+                .country(dto.getCountry()).type(AddressType.CART_CLONE)
                 .build();
     }
 

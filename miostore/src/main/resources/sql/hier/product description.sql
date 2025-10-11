@@ -43,4 +43,48 @@ INSERT INTO product_descriptions (
   'Organic Foxtail Millet Flour | MIO Store',
   'Shop Organic Foxtail Millet Flour — gluten-free, high in protein, and rich in fiber. Perfect for rotis, baking, and healthy cooking. Sustainably grown and naturally milled for better health.',
   'foxtail millet flour, organic flour, gluten-free, millet, healthy food, mio store, odisha'
+) ;
+
+INSERT INTO product_descriptions (
+  product_id,
+  headline,
+  overview,
+  nutritional_highlights,
+  culinary_versatility,
+  health_benefits,
+  sustainability,
+  call_to_action,
+  seo_title,
+  seo_description,
+  seo_keywords
+) VALUES (
+  124,
+  'Organic Little Millet Flour',
+  'Experience the lightness and nutrition of our Organic Little Millet Flour — a naturally gluten-free flour packed with essential nutrients. Finely milled from the wholesome grains of little millet, it offers a mild, nutty flavor that perfectly complements both traditional and modern recipes. A perfect alternative to refined flours for those pursuing a balanced, healthy lifestyle.',
+
+  '<ul>
+     <li><strong>High in Fiber:</strong> Little millet is an excellent source of dietary fiber, supporting digestion and promoting satiety.</li>
+     <li><strong>Rich in Minerals:</strong> Loaded with iron, calcium, and phosphorus to help strengthen bones and improve metabolism.</li>
+     <li><strong>Low Glycemic Index:</strong> Helps regulate blood sugar levels, making it ideal for diabetic-friendly diets.</li>
+   </ul>',
+
+  '<p><strong>Everyday Cooking:</strong> Use it to prepare soft and fluffy rotis, dosas, idlis, and porridges that are both wholesome and delicious.</p>
+   <p><strong>Baking Delight:</strong> Incorporate Little Millet Flour in cakes, muffins, and pancakes for a light texture and earthy flavor.</p>
+   <p><strong>Healthy Substitution:</strong> Replace refined wheat flour in recipes to add a nutritious twist to your meals.</p>',
+
+  '<p><strong>Heart Health:</strong> Naturally gluten-free and rich in magnesium, which supports heart health and helps maintain cholesterol balance.</p>
+   <p><strong>Weight Management:</strong> High-fiber content aids in prolonged satiety and supports weight control.</p>
+   <p><strong>Immunity Booster:</strong> Packed with essential nutrients that contribute to overall wellness and stronger immunity.</p>',
+
+  '<p><strong>Eco-Friendly Crop:</strong> Little millet is a drought-resistant crop, cultivated using sustainable farming practices.</p>
+   <p><strong>Locally Sourced:</strong> Procured from trusted farmers who prioritize soil health and organic cultivation.</p>',
+
+  'Add our Organic Little Millet Flour to your pantry and rediscover the taste of ancient grains in everyday cooking. Its light texture, subtle flavor, and nutrient-rich profile make it a must-have for healthy and mindful meals. Order today and make your meals naturally nourishing!',
+
+  'Organic Little Millet Flour | MIO Store',
+  'Shop Organic Little Millet Flour — light, nutritious, and gluten-free. Ideal for soft rotis, dosa, and baking. Sustainably sourced and rich in fiber, calcium, and minerals.',
+  'little millet flour, organic flour, gluten-free, healthy flour, millet, mio store, odisha'
 );
+
+
+

@@ -37,3 +37,21 @@ WHERE id IN (11, 12, 13);
 UPDATE products
 SET brand = 'MiO Naturals'
 WHERE id IN (1, 2, 3);
+
+
+
+SET SQL_SAFE_UPDATES = 0;
+UPDATE product_variant_images
+SET image_url = 'https://raw.githubusercontent.com/jagnyadatta67/mio-store-ui/refs/heads/main/public/images/prod-finger.png'
+WHERE variant_sku like '%FN%';
+
+UPDATE product_variant_images
+SET image_url = 'https://raw.githubusercontent.com/jagnyadatta67/mio-store-ui/refs/heads/main/public/images/prod-foxtail.png'
+WHERE variant_sku like '%FT%';
+
+UPDATE product_variant_images
+SET image_url = 'https://raw.githubusercontent.com/jagnyadatta67/mio-store-ui/refs/heads/main/public/images/prod-little-1.png'
+WHERE variant_sku like '%LT%';
+SET SQL_SAFE_UPDATES = 1;
+
+

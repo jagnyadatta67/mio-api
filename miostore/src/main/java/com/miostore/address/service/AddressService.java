@@ -4,6 +4,7 @@ package com.miostore.address.service;
 import com.miostore.address.dto.AddressRequest;
 import com.miostore.address.dto.AddressResponse;
 import com.miostore.address.entity.Address;
+import com.miostore.address.entity.AddressType;
 import com.miostore.address.repository.AddressRepository;
 import com.miostore.auth.SessionService;
 import com.miostore.user.entity.User;
@@ -49,6 +50,7 @@ public class AddressService {
                 .country(request.getCountry())
                 .isDefault(request.isDefault())
                 .owner(user)
+                .type(AddressType.USER_PROFILE)
                 .build();
 
         Address saved = addressRepository.save(address);
