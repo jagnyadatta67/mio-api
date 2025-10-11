@@ -20,8 +20,8 @@ public class UpiPaymentController {
     public UpiQrResponse getUpiQr(@RequestParam double amount, @RequestParam String orderId) {
         // Generate note
         String note = "Order " + orderId;
-        String qrBase64 = upiQrService.generateUpiQr(String.format("%.2f", amount), orderId, note);
+         return upiQrService.generateUpiQr(String.format("%.2f", amount), orderId, note);
 
-        return new UpiQrResponse(qrBase64);
+
     }
 }
