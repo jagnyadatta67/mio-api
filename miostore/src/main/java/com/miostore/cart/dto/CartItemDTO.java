@@ -4,6 +4,8 @@ package com.miostore.cart.dto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
+import java.math.BigDecimal;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -27,7 +29,7 @@ public class CartItemDTO {
     private Integer quantity;
 
     @Schema(description = "Unit price of the product", example = "120.0")
-    private Double price;
+    private BigDecimal price;
 
     @Schema(description = "Variant name (e.g., 1kg, 500g, etc.)", example = "1kg")
     private String variant;

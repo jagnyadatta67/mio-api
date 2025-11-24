@@ -4,6 +4,7 @@ import com.miostore.address.dto.AddressRequest;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Data
@@ -23,7 +24,7 @@ public class CartDTO {
     private List<CartItemDTO> items;
 
     @Schema(description = "Total amount of all cart items", example = "450.00")
-    private Double totalAmount;
+    private BigDecimal totalAmount;
     @Schema(description = "Cart Shipping Address", example = "KS-BLR")
     private AddressRequest address;
 }

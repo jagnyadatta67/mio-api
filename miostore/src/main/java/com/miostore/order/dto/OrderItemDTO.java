@@ -5,6 +5,8 @@ package com.miostore.order.dto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -28,9 +30,12 @@ public class OrderItemDTO {
     private Integer quantity;
 
     @Schema(description = "Unit price of the product", example = "120.0")
-    private Double price;
+    private BigDecimal price;
+    @Schema(description = "Unit price of the product", example = "120.0")
+    private BigDecimal baseprice;
 
     @Schema(description = "Variant name (e.g., 1kg, 500g, etc.)", example = "1kg")
     private String variant;
     private  String unitLabel;
+    private BigDecimal totalPrice;
 }

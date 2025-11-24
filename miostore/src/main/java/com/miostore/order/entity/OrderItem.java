@@ -10,6 +10,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "order_items")
 @Getter
@@ -32,7 +34,8 @@ public class OrderItem {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "variant_id", nullable = false)
     private ProductVariant variant;
-
     private Integer quantity;
-    private Double price; // Price per unit at the time of order
+    private BigDecimal price;
+    private BigDecimal basePrice;
+    private BigDecimal totalPrice;
 }

@@ -8,6 +8,8 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(
         name = "cart_items",
@@ -27,13 +29,13 @@ public class CartItem extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cart_id", nullable = false)
     private Cart cart;
-
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "variant_id", nullable = false)
     private ProductVariant product;
-
     private Integer quantity;
-    private Double price;
+    private BigDecimal basePrice;
+    private BigDecimal price;
+    private BigDecimal totalPrice;
 
 
 }

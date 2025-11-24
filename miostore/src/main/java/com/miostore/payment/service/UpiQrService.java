@@ -43,7 +43,7 @@ public class UpiQrService {
         } catch (Exception e) {
             throw new RuntimeException("Error generating UPI QR", e);
         }
-        
+
 
     }
 

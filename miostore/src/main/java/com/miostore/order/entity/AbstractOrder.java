@@ -8,6 +8,8 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
+import java.math.BigDecimal;
+
 
 @MappedSuperclass
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @SuperBuilder
@@ -20,11 +22,7 @@ public abstract class AbstractOrder extends BaseEntity {
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "offer_snapshot_id")
     private OfferSnapshot appliedOffer;
-
     private String code;
-    private Double subTotal;
-    private Double totalAmount;
-    private Double shippingCost;
     private String paymentMethod;
     private String paymentStatus;
     private String orderStatus;
@@ -32,4 +30,10 @@ public abstract class AbstractOrder extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
+
+    private BigDecimal subtotal;
+    private BigDecimal discount;
+    private BigDecimal shippingCost;
+    private BigDecimal tax;
+    private BigDecimal totalAmount;
 }

@@ -3,6 +3,8 @@ package com.miostore.order.dto;
 
 import com.miostore.address.dto.AddressRequest;
 import lombok.*;
+
+import java.math.BigDecimal;
 import java.util.List;
 
 @Getter
@@ -13,9 +15,9 @@ import java.util.List;
 public class OrderDTO {
     private String orderNumber;
     private String createdDate;
-    private double subtotal;
-    private double totalAmount;
-    private double deliveryFee;
+    private BigDecimal subtotal;
+    private BigDecimal totalAmount;
+    private BigDecimal deliveryFee;
     private String paymentMethod;
     private String paymentStatus;
     private AddressRequest shippingAddress;

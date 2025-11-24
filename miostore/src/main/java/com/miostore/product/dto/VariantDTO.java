@@ -2,6 +2,7 @@ package com.miostore.product.dto;
 
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Data
@@ -11,8 +12,8 @@ import java.util.List;
 public class VariantDTO {
     private String sku;
     private String unitLabel;
-    private Double price;
-    private Double salePrice;
+    private BigDecimal price;
+    private BigDecimal salePrice;
     private Integer quantity;
     private String color;
     private String colorHex;

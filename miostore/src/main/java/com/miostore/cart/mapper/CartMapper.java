@@ -13,6 +13,7 @@ import com.miostore.order.entity.Cart;
 import com.miostore.order.entity.CartItem;
 import lombok.experimental.UtilityClass;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -26,9 +27,9 @@ public class CartMapper {
                 .map(CartMapper::mapItem)
                 .collect(Collectors.toList());
 
-        double total = itemDTOs.stream()
-                .mapToDouble(i -> i.getPrice() * i.getQuantity())
-                .sum();
+        BigDecimal total = itemDTOs.stream()
+                .map(i -> i.getPrice().multiply(BigDecimal.valueOf(i.getQuantity())))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         return CartDTO.builder()
                 .id(cart.getId())

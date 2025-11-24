@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Entity
@@ -31,8 +32,8 @@ public class ProductVariant {
     private String unitLabel; // e.g. "1kg", "500gm", "1 piece", "3 piece"
     private String color;
     private Integer quantity; // stock
-    private Double price;
-    private Double salePrice; // optional if discounted
+    private BigDecimal price;
+    private BigDecimal salePrice; // optional if discounted
     private boolean combo;
     @ElementCollection
     @CollectionTable(
